@@ -341,12 +341,40 @@ def _load_plugin_rules() -> list[BaseRule]:
     The callable must return a list of :class:`~pyrift.base_rule.BaseRule`
     instances.  A plugin that raises or returns invalid objects is skipped
     with a warning so a broken plugin never crashes a scan.
+
+    If a plugin also registers a ``pyrift.manifest`` entry point pointing
+    to a :class:`~pyrift.plugin.PluginManifest`, PyRift reads it and
+    warns when the plugin requires a newer PyRift than is installed.
     """
     from importlib.metadata import entry_points
 
+    try:
+        from importlib.metadata import version as _pkg_version
+        __version__ = _pkg_version("pyrift")
+    except Exception:  # noqa: BLE001
+        __version__ = "0.0.0"
+
+    # Build a name→manifest map from the optional pyrift.manifest group.
+    manifest_eps = {ep.name: ep for ep in entry_points(group="pyrift.manifest")}
+
     plugin_rules: list[BaseRule] = []
+    seen_prefixes: dict[str, str] = {}  # prefix → plugin name
+
     for ep in entry_points(group="pyrift.rules"):
         try:
+            # --- optional manifest ---
+            if ep.name in manifest_eps:
+                try:
+                    manifest = manifest_eps[ep.name].load()
+                    _check_manifest_version(manifest, ep.name, __version__)
+                except Exception as manifest_exc:  # noqa: BLE001
+                    logger.warning(
+                        "pyrift plugin %r manifest could not be read: %s",
+                        ep.name,
+                        manifest_exc,
+                    )
+
+            # --- load rules ---
             get_rules = ep.load()
             rules = get_rules()
             if not isinstance(rules, list):
@@ -357,6 +385,18 @@ def _load_plugin_rules() -> list[BaseRule]:
                 if not isinstance(rule, BaseRule):
                     raise TypeError(
                         f"expected BaseRule instance, got {type(rule).__name__}"
+                    )
+                # Detect rule_id prefix conflicts between plugins.
+                prefix = "".join(c for c in rule.rule_id if c.isalpha()).upper()
+                if prefix and prefix not in seen_prefixes:
+                    seen_prefixes[prefix] = ep.name
+                elif prefix and seen_prefixes[prefix] != ep.name:
+                    logger.warning(
+                        "pyrift plugin %r uses rule prefix %r which is already "
+                        "claimed by plugin %r — IDs may collide",
+                        ep.name,
+                        prefix,
+                        seen_prefixes[prefix],
                     )
             plugin_rules.extend(rules)
             logger.debug(
@@ -369,6 +409,66 @@ def _load_plugin_rules() -> list[BaseRule]:
                 exc,
             )
     return plugin_rules
+
+
+def _check_manifest_version(manifest: object, plugin_name: str, installed: str) -> None:
+    """Warn if the plugin's min_pyrift_version exceeds the installed version."""
+    try:
+        from .plugin import PluginManifest
+        if not isinstance(manifest, PluginManifest):
+            return
+        required = manifest.min_pyrift_version
+        if not required:
+            return
+        # Simple tuple comparison on "X.Y.Z" strings.
+        def _ver(v: str) -> tuple[int, ...]:
+            return tuple(int(x) for x in v.split(".") if x.isdigit())
+        if _ver(installed) < _ver(required):
+            logger.warning(
+                "pyrift plugin %r requires pyrift>=%s but %s is installed; "
+                "some rules may not work correctly",
+                plugin_name,
+                required,
+                installed,
+            )
+    except Exception:  # noqa: BLE001, S110
+        pass
+
+
+def list_plugins() -> list[dict]:
+    """Return metadata for all installed plugins that declare a manifest.
+
+    Each entry is a dict with keys: ``name``, ``version``, ``runtime``,
+    ``description``, ``author``, ``min_pyrift_version``, ``url``.
+    Plugins without a ``pyrift.manifest`` entry point are listed with
+    only their entry-point name and no other metadata.
+    """
+    from importlib.metadata import entry_points
+
+    from .plugin import PluginManifest
+
+    rules_eps = {ep.name for ep in entry_points(group="pyrift.rules")}
+    manifest_eps = {ep.name: ep for ep in entry_points(group="pyrift.manifest")}
+
+    result = []
+    for name in sorted(rules_eps):
+        entry: dict = {"name": name, "version": "", "runtime": "",
+                       "description": "", "author": "",
+                       "min_pyrift_version": "", "url": ""}
+        if name in manifest_eps:
+            try:
+                manifest = manifest_eps[name].load()
+                if isinstance(manifest, PluginManifest):
+                    entry["version"] = manifest.version
+                    entry["runtime"] = manifest.runtime
+                    entry["description"] = manifest.description
+                    entry["author"] = manifest.author
+                    entry["min_pyrift_version"] = manifest.min_pyrift_version
+                    entry["url"] = manifest.url
+            except Exception:  # noqa: BLE001, S110
+                pass
+        result.append(entry)
+    return result
 
 
 ALL_RULES: list[BaseRule] = [*_BUILTIN_RULES, *_load_plugin_rules()]

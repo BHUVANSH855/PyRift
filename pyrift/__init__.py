@@ -15,13 +15,14 @@ from .finding import (
     Severity,
     runtime_from_str,
 )
-from .reporter import to_json
-from .scanner import ALL_RULES, ScanResult, scan, scan_source
 
 # ---------------------------------------------------------------------------
 # Public testing API
 # Import these in your plugin test suite.
 # ---------------------------------------------------------------------------
+from .plugin import PluginManifest
+from .reporter import to_json
+from .scanner import ALL_RULES, ScanResult, scan, scan_source
 from .testing import (
     assert_finding_at,
     assert_no_findings,
@@ -39,6 +40,7 @@ __all__ = [
     "EvidenceType",
     "Finding",
     "IntentBasis",
+    "PluginManifest",
     "Runtime",
     "ScanResult",
     "Severity",
