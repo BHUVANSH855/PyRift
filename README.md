@@ -691,7 +691,7 @@ Lists the compatibility rules and their documented behavior.
 
 - **Version:** 0.9.2
 - **Rules:** 144 total (91 CPython + 52 PyPy + 1 cross-runtime)
-- **Tests:** 2426 passing
+- **Tests:** 2438 passing
 - **Dependencies:** zero
 - **Python:** 3.10+
 

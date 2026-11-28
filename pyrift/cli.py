@@ -262,6 +262,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Rule ID to explain (e.g. CPY055)",
     )
 
+    sub.add_parser(
+        "list-plugins",
+        help="List installed PyRift plugins",
+    )
+
     return parser
 
 
@@ -927,6 +932,34 @@ def _run_explain(args: argparse.Namespace) -> None:
     print("\n".join(lines))
     sys.exit(0)
 
+def _run_list_plugins() -> None:
+    """Handle ``pyrift list-plugins``."""
+    from .scanner import list_plugins
+
+    plugins = list_plugins()
+    if not plugins:
+        print("No PyRift plugins installed.")
+        return
+
+    print(f"Installed PyRift plugins ({len(plugins)}):\n")
+    for p in plugins:
+        name = p["name"]
+        version = f"  version : {p['version']}" if p["version"] else ""
+        runtime = f"  runtime : {p['runtime']}" if p["runtime"] else ""
+        desc = f"  desc    : {p['description']}" if p["description"] else ""
+        author = f"  author  : {p['author']}" if p["author"] else ""
+        url = f"  url     : {p['url']}" if p["url"] else ""
+        min_ver = (
+            f"  requires: pyrift>={p['min_pyrift_version']}"
+            if p["min_pyrift_version"]
+            else ""
+        )
+        lines = [f"• {name}"] + [
+            ln for ln in [version, runtime, desc, author, url, min_ver] if ln
+        ]
+        print("\n".join(lines))
+        print()
+
 def main(argv: list[str] | None = None) -> None:
     """Parse arguments and dispatch to the appropriate command."""
     parser = _build_parser()
@@ -958,6 +991,10 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.command == "explain":
         _run_explain(args)
+        return
+
+    if args.command == "list-plugins":
+        _run_list_plugins()
         return
 
 
