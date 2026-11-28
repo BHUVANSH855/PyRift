@@ -812,7 +812,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.14](https://docs.python.org/3/whatsnew/3.14.html#removed) · [cpython #93963](https://github.com/python/cpython/issues/93963)
 
-**Contract:** Removed | **Basis:** Deprecation
+**Contract:** Removed | **Basis:** Documented
 
 ---
 ### CPY073 — sqlite3.version/version_info deprecated 3.12, removed 3.14
@@ -823,7 +823,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.14](https://docs.python.org/3/whatsnew/3.14.html#removed) · [cpython #93370](https://github.com/python/cpython/issues/93370)
 
-**Contract:** Removed | **Basis:** Deprecation
+**Contract:** Removed | **Basis:** Documented
 
 ---
 ### CPY074 — code.co_lnotab deprecated 3.10 (PEP 626), removed in 3.15
@@ -845,7 +845,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.15](https://docs.python.org/3/whatsnew/3.15.html#removed) · [cpython #133810](https://github.com/python/cpython/issues/133810)
 
-**Contract:** Removed | **Basis:** Documented
+**Contract:** Removed | **Basis:** Deprecation
 
 ---
 ### CPY076 — ssl.wrap_socket() deprecated 3.7, removed 3.12
@@ -867,7 +867,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.15](https://docs.python.org/3/whatsnew/3.15.html#removed) · [cpython #133823](https://github.com/python/cpython/issues/133823)
 
-**Contract:** Removed | **Basis:** Documented
+**Contract:** Removed | **Basis:** Deprecation
 
 ---
 ### CPY078 — functools.reduce() keyword arguments deprecated, removal scheduled for 3.16
@@ -878,7 +878,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.14](https://docs.python.org/3/whatsnew/3.14.html#new-deprecations) · [cpython #121676](https://github.com/python/cpython/issues/121676)
 
-**Contract:** Deprecated | **Basis:** Deprecation
+**Contract:** Deprecated | **Basis:** Documented
 
 ---
 ### CPY079 — typing.ByteString / collections.abc.ByteString deprecated, removed in Python 3.17
@@ -894,24 +894,24 @@ These rules detect code that behaves differently across CPython versions.
 ---
 ### CPY080 — shutil.rmtree(onerror=...) deprecated in 3.12, use onexc= instead
 
-**Severity:** Warning | **Confidence:** Medium | **Runtime:** CPython
+**Severity:** Warning | **Confidence:** High | **Runtime:** CPython
 
 **Affected versions:** `>=3.12`
 
 **References:** [What's New 3.12](https://docs.python.org/3/whatsnew/3.12.html#shutil) · [cpython #102828](https://github.com/python/cpython/issues/102828)
 
-**Contract:** Deprecated | **Basis:** Deprecation
+**Contract:** Deprecated | **Basis:** Documented
 
 ---
 ### CPY081 — sys.last_type/value/traceback deprecated (3.12), use sys.last_exc
 
-**Severity:** Warning | **Confidence:** Medium | **Runtime:** CPython
+**Severity:** Warning | **Confidence:** High | **Runtime:** CPython
 
 **Affected versions:** `>=3.12`
 
 **References:** [What's New 3.12](https://docs.python.org/3/whatsnew/3.12.html#deprecated) · [cpython #102778](https://github.com/python/cpython/issues/102778)
 
-**Contract:** Deprecated | **Basis:** Deprecation
+**Contract:** Deprecated | **Basis:** Documented
 
 ---
 ### CPY082 — tarfile extraction without filter= deprecated 3.12–3.13 (CVE-2007-4559)
@@ -922,7 +922,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.12](https://docs.python.org/3/whatsnew/3.12.html#tarfile-extraction-filter) · [cpython #102950](https://github.com/python/cpython/issues/102950)
 
-**Contract:** Deprecated | **Basis:** Deprecation
+**Contract:** Deprecated | **Basis:** Documented
 
 ---
 ### CPY083 — array.array('u', ...) type code deprecated (3.13), use 'w'
@@ -933,7 +933,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.13](https://docs.python.org/3/whatsnew/3.13.html#deprecated) · [cpython #80480](https://github.com/python/cpython/issues/80480)
 
-**Contract:** Removed | **Basis:** Deprecation
+**Contract:** Removed | **Basis:** Documented
 
 ---
 ### CPY084 — urllib.request.URLopener / FancyURLopener removed in Python 3.14
@@ -955,7 +955,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.14](https://docs.python.org/3/whatsnew/3.14.html#deprecated) · [cpython #133036](https://github.com/python/cpython/issues/133036)
 
-**Contract:** Deprecated | **Basis:** Deprecation
+**Contract:** Deprecated | **Basis:** Documented
 
 ---
 ### CPY086 — os.popen(), os.system(), and os.spawn*() soft-deprecated in Python 3.14
@@ -977,7 +977,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **References:** [What's New 3.10](https://docs.python.org/3/whatsnew/3.10.html#ssl) · [cpython #43880](https://github.com/python/cpython/issues/43880)
 
-**Contract:** Deprecated | **Basis:** Deprecation
+**Contract:** Deprecated | **Basis:** Documented
 
 ---
 ### CPY088 — sre_compile / sre_constants / sre_parse removed in Python 3.15
@@ -986,7 +986,7 @@ These rules detect code that behaves differently across CPython versions.
 
 **Affected versions:** `>=3.15`
 
-**References:** [What's New 3.15](https://docs.python.org/3/whatsnew/3.15.html#removed) · [cpython #101674](https://github.com/python/cpython/issues/101674)
+**References:** [What's New 3.15](https://docs.python.org/3/whatsnew/3.15.html#removed) · [cpython #105456](https://github.com/python/cpython/issues/105456)
 
 **Contract:** Removed | **Basis:** Documented
 

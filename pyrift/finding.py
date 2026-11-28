@@ -65,6 +65,21 @@ class Runtime(str, Enum):
     BOTH = "both"
 
 
+def runtime_from_str(value: str) -> Runtime | str:
+    """Convert a string to a :class:`Runtime` member, or return it as-is.
+
+    Built-in names (``"cpython"``, ``"pypy"``, ``"both"``) are returned as
+    the corresponding enum member.  Any other string — a plugin-defined
+    runtime name such as ``"graalpy"`` or ``"rustpython"`` — is returned
+    unchanged so callers never raise :exc:`ValueError` on a valid plugin
+    runtime.
+    """
+    try:
+        return Runtime(value)
+    except ValueError:
+        return value.lower()
+
+
 class RuleCategory(str, Enum):
     """What kind of claim a rule is making.
 

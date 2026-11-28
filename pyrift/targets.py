@@ -88,7 +88,7 @@ class TargetConfig:
 
     minimum: PythonVersion | None = None
     maximum: PythonVersion | None = None
-    runtime: Runtime | None = None
+    runtime: Runtime | str | None = None
     platform: str | None = None
 
     def affects_cpython(self, finding: Finding) -> bool:
