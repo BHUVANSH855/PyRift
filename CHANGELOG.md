@@ -1,3 +1,11 @@
+## Unreleased
+
+### Added
+- `docs/extending.md`: comprehensive plugin author guide covering package
+  layout, rule authoring, entry-point registration, `PluginManifest`,
+  `pyrift.testing` helpers, custom runtimes, `TargetConfig` filtering,
+  naming conventions, CI setup, and PyPI publishing.
+
 ## [0.9.2] - 2026-11-26
 
 ### Added
